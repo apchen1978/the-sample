@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>The Sample — one object, changing names</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%234a6b8a'/%3E%3Crect%20x='9'%20y='9'%20width='14'%20height='14'%20rx='3'%20fill='%23f5f4f1'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='3'%20fill='%23a8452f'/%3E%3C/svg%3E" />
 <style>
   :root {
     --paper: #f5f4f1;
@@ -114,10 +115,22 @@
     .chip { width: 88px; height: 88px; }
     .chip-wrap::after { width: 100px; }
   }
+
+  /* Back to the portfolio + language note: small, in the page's own palette. */
+  .toy-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 26px; font-size: 11.5px; line-height: 1.4; letter-spacing: .02em; text-align: left; }
+  .toy-nav .back-link { color: var(--slate); text-decoration: none; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  .toy-nav .back-link:hover { color: var(--ink); border-bottom-color: currentColor; }
+  .toy-nav .back-link:focus-visible { outline: 2px solid var(--amber, var(--rust, #d9a441)); outline-offset: 3px; border-radius: 2px; color: var(--ink); }
+  .toy-nav .lang-tag { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="toy-nav" aria-label="Portfolio">
+    <a class="back-link" href="https://paulstradecraft.com/?lang=en#garage">← Back to Paul's Tradecraft portfolio</a>
+    <span class="lang-tag">English only</span>
+  </nav>
+
   <p class="kicker">one object · changing names</p>
   <h1>The Sample</h1>
   <p class="spark">Everyone calls it a sample. Pass it on and watch that word stop being enough.</p>

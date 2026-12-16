@@ -103,8 +103,11 @@
   .btn:hover { background: #384042; }
   .btn:focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
 
-  .reveal { margin-top: 26px; opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
-  .reveal.show { opacity: 1; transform: translateY(0); }
+  /* No empty block under the button before the last hand: the reveal only takes space once it is shown. */
+  .reveal { display: none; margin-top: 26px; }
+  .reveal.show { display: block; animation: reveal-in .5s ease both; }
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .reveal.show { animation: none; } }
   .reveal .line { font-family: ui-serif, Georgia, serif; font-size: clamp(21px, 4.4vw, 28px); font-weight: 700; margin: 0 0 10px; }
   .reveal .sub { font-size: 14.5px; color: var(--slate); margin: 0; }
 
